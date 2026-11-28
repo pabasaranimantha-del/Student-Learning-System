@@ -1,0 +1,289 @@
+/* ============================================================================
+   Student LMS - Professional Blue & White Theme Stylesheet
+   ============================================================================ */
+
+:root {
+  --lms-primary: #1d4ed8;
+  --lms-primary-dark: #1e40af;
+  --lms-primary-light: #eff6ff;
+  --lms-accent: #0ea5e9;
+  --lms-bg: #f4f7fb;
+  --lms-surface: #ffffff;
+  --lms-text: #1e293b;
+  --lms-muted: #64748b;
+  --lms-border: #e2e8f0;
+  --lms-sidebar-w: 260px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--lms-bg);
+  color: var(--lms-text);
+  overflow-x: hidden;
+}
+
+/* ---------- Landing Hero & Public Navbar ---------- */
+.navbar-lms {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--lms-border);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.14), transparent 45%);
+  pointer-events: none;
+}
+
+.hero-glass-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+}
+
+/* ---------- Dashboard Shell & Sidebar ---------- */
+.lms-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.lms-sidebar {
+  width: var(--lms-sidebar-w);
+  background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 100%);
+  color: #e2e8f0;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+  z-index: 1040;
+}
+
+.lms-sidebar .sidebar-header {
+  padding: 1.25rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lms-sidebar .nav-section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.55);
+  padding: 1rem 1.25rem 0.35rem;
+  font-weight: 600;
+}
+
+.lms-sidebar .nav-link {
+  color: rgba(241, 245, 249, 0.82);
+  padding: 0.65rem 1.25rem;
+  margin: 0.15rem 0.75rem;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.18s ease;
+}
+
+.lms-sidebar .nav-link i {
+  width: 18px;
+  text-align: center;
+}
+
+.lms-sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.lms-sidebar .nav-link.active {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.lms-main {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lms-topbar {
+  background: var(--lms-surface);
+  border-bottom: 1px solid var(--lms-border);
+  padding: 0.75rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.lms-content {
+  padding: 1.5rem;
+  flex-grow: 1;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+  .lms-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+  }
+  .lms-sidebar.show {
+    transform: translateX(0);
+  }
+  .sidebar-backdrop.show {
+    display: block;
+  }
+}
+
+/* ---------- Cards, Stat Widgets & Tables ---------- */
+.card-lms {
+  background: var(--lms-surface);
+  border: 1px solid var(--lms-border);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.stat-card {
+  border-radius: 14px;
+  border: 1px solid var(--lms-border);
+  background: var(--lms-surface);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.08);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.course-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--lms-border);
+  background: var(--lms-surface);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.course-card-img {
+  height: 170px;
+  width: 100%;
+  object-fit: cover;
+  background-color: #dbeafe;
+}
+
+.table-lms thead th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  border-bottom: 1px solid var(--lms-border);
+  padding: 0.85rem 1rem;
+}
+
+.table-lms tbody td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  border-color: #f1f5f9;
+}
+
+.avatar-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #dbeafe;
+}
+
+.avatar-lg {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #bfdbfe;
+}
+
+/* ---------- Auth Pages ---------- */
+.auth-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #f8fafc 100%);
+}
+
+.auth-card {
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(30, 64, 175, 0.1);
+}
+
+.role-pill-tabs .nav-link {
+  border-radius: 10px;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.role-pill-tabs .nav-link.active {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+/* ---------- Empty State ---------- */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--lms-muted);
+}
+
+.empty-state i {
+  font-size: 2.5rem;
+  color: #93c5fd;
+  margin-bottom: 0.75rem;
+}
